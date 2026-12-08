@@ -21,3 +21,42 @@ document.querySelectorAll('[data-quote-form]').forEach(function(f){
     window.open('https://wa.me/14067438678?text='+encodeURIComponent(msg),'_blank');
   });
 });
+/* Measured-height animation for FAQ + expanding details, both directions.
+   JS-off fallback: native <details> toggling still works untouched. */
+document.querySelectorAll('details[data-hanim]').forEach(function(det){
+  var summary=det.querySelector('summary');
+  var body=det.querySelector('.faq-body,.det');
+  if(!summary||!body){return;}
+  var busy=false;
+  function cleanup(){
+    body.style.height='';body.style.transition='';body.style.overflow='';busy=false;
+  }
+  summary.addEventListener('click',function(e){
+    e.preventDefault();
+    if(busy){return;}
+    busy=true;
+    if(!det.open){
+      det.open=true;
+      body.style.overflow='hidden';
+      body.style.height='0px';
+      var target=body.scrollHeight;
+      requestAnimationFrame(function(){
+        requestAnimationFrame(function(){
+          body.style.transition='height .34s ease';
+          body.style.height=target+'px';
+        });
+      });
+      setTimeout(cleanup,380);
+    }else{
+      body.style.overflow='hidden';
+      body.style.height=body.scrollHeight+'px';
+      requestAnimationFrame(function(){
+        requestAnimationFrame(function(){
+          body.style.transition='height .34s ease';
+          body.style.height='0px';
+        });
+      });
+      setTimeout(function(){det.open=false;cleanup();},380);
+    }
+  });
+});
