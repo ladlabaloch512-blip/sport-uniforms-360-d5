@@ -17,8 +17,8 @@ h2{font-size:clamp(2rem,5.4vw,3.4rem)}
 .fsclose{position:absolute;top:14px;right:18px;min-height:48px;padding:10px 20px;background:#fff;color:var(--deep);border:none;font:inherit;font-weight:700;cursor:pointer}
 .hero{padding:44px 0 10px;overflow:hidden}
 .hero h1{font-size:clamp(3.2rem,13.5vw,10.5rem);animation:d5rise .55s ease both}
-@keyframes d5rise{from{opacity:.01;transform:translateY(26px) scale(.99)}to{opacity:1;transform:none}}
-@keyframes d5show{from{opacity:.01;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes d5rise{from{transform:translateY(26px) scale(.99)}to{transform:none}}
+@keyframes d5show{from{transform:translateY(30px)}to{transform:none}}
 html body{font-size:16.5px}
 .black .customise li{background:#182a44;color:#fff}
 .hero h1 .blue{color:var(--blue)}
